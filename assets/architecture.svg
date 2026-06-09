@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#475569"/>
+    </marker>
+    <marker id="arrowDb" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#0284c7"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="700" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="500" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Big Five Oracle — architecture (5 workflows + PostgreSQL + external services)</text>
+  <text x="500" y="51" text-anchor="middle" font-size="12.5" fill="#64748b">Moving parts live in data: prompts, access and generation state — not in workflow code</text>
+
+  <!-- User actor -->
+  <rect x="24" y="120" width="124" height="56" rx="10" fill="#faf5ff" stroke="#9333ea"/>
+  <text x="86" y="143" text-anchor="middle" font-size="13" font-weight="600" fill="#6b21a8">User</text>
+  <text x="86" y="161" text-anchor="middle" font-size="11.5" fill="#7e22ce">Telegram</text>
+
+  <!-- n8n container -->
+  <rect x="168" y="72" width="560" height="384" rx="14" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="180" y="92" font-size="12" font-weight="700" fill="#475569">n8n (self-hosted) · 5 workflows linked by execute-another-workflow</text>
+
+  <!-- Main -->
+  <rect x="188" y="104" width="212" height="80" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+  <text x="294" y="128" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3730a3">Main</text>
+  <text x="294" y="147" text-anchor="middle" font-size="11" fill="#4338ca">parse result · payments</text>
+  <text x="294" y="164" text-anchor="middle" font-size="11" fill="#4338ca">menu · requests · delivery</text>
+
+  <!-- Send Menu -->
+  <rect x="188" y="214" width="150" height="48" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="263" y="243" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3730a3">Send Menu</text>
+
+  <!-- Pairing -->
+  <rect x="188" y="288" width="212" height="66" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="294" y="313" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3730a3">Pairing</text>
+  <text x="294" y="331" text-anchor="middle" font-size="11" fill="#4338ca">external id / internal id</text>
+
+  <!-- Work -->
+  <rect x="460" y="104" width="250" height="112" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+  <text x="585" y="128" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3730a3">Work</text>
+  <text x="585" y="147" text-anchor="middle" font-size="11" fill="#4338ca">status model + generation</text>
+  <text x="585" y="164" text-anchor="middle" font-size="11" fill="#4338ca">agent per artifact,</text>
+  <text x="585" y="181" text-anchor="middle" font-size="11" fill="#4338ca">model matched to task</text>
+
+  <!-- Premium Work Start -->
+  <rect x="460" y="250" width="250" height="58" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="585" y="274" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3730a3">Premium Work Start</text>
+  <text x="585" y="292" text-anchor="middle" font-size="11" fill="#4338ca">creates +4 requests</text>
+
+  <!-- External services -->
+  <rect x="770" y="104" width="206" height="60" rx="10" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="873" y="128" text-anchor="middle" font-size="12.5" font-weight="600" fill="#b45309">LLM</text>
+  <text x="873" y="146" text-anchor="middle" font-size="11" fill="#b45309">OpenRouter / OpenAI</text>
+
+  <rect x="770" y="196" width="206" height="56" rx="10" fill="#ccfbf1" stroke="#0d9488"/>
+  <text x="873" y="219" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f766e">the Big Five test site</text>
+  <text x="873" y="237" text-anchor="middle" font-size="11" fill="#0f766e">result by PDF or id</text>
+
+  <rect x="770" y="284" width="206" height="56" rx="10" fill="#faf5ff" stroke="#9333ea"/>
+  <text x="873" y="307" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6b21a8">Telegram Stars</text>
+  <text x="873" y="325" text-anchor="middle" font-size="11" fill="#7e22ce">payments (XTR)</text>
+
+  <!-- Arrows: user + inter-workflow -->
+  <line x1="148" y1="146" x2="186" y2="143" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="167" y="137" text-anchor="middle" font-size="10" fill="#475569">updates</text>
+
+  <line x1="400" y1="140" x2="458" y2="140" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="429" y="133" text-anchor="middle" font-size="10" fill="#475569">execute</text>
+
+  <line x1="250" y1="184" x2="250" y2="212" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="256" y="202" text-anchor="start" font-size="10" fill="#475569">execute</text>
+
+  <line x1="360" y1="184" x2="360" y2="286" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="366" y="250" text-anchor="start" font-size="10" fill="#475569">execute</text>
+
+  <line x1="392" y1="184" x2="470" y2="249" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="430" y="206" text-anchor="middle" font-size="10" fill="#475569">on upgrade</text>
+
+  <line x1="585" y1="250" x2="585" y2="218" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="592" y="238" text-anchor="start" font-size="10" fill="#475569">+4 requests</text>
+
+  <!-- Arrows: workflows -> external -->
+  <line x1="710" y1="148" x2="768" y2="138" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="739" y="131" text-anchor="middle" font-size="10" fill="#475569">generate</text>
+
+  <line x1="728" y1="224" x2="768" y2="224" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="748" y="216" text-anchor="middle" font-size="10" fill="#475569">fetch by id</text>
+
+  <line x1="728" y1="310" x2="768" y2="312" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="748" y="302" text-anchor="middle" font-size="10" fill="#475569">Stars</text>
+
+  <!-- Arrows: n8n <-> PostgreSQL -->
+  <line x1="300" y1="456" x2="300" y2="478" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 4" marker-start="url(#arrowDb)" marker-end="url(#arrowDb)"/>
+  <line x1="585" y1="456" x2="585" y2="478" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 4" marker-start="url(#arrowDb)" marker-end="url(#arrowDb)"/>
+  <text x="610" y="470" text-anchor="start" font-size="10" fill="#0369a1">read / write</text>
+
+  <!-- PostgreSQL band -->
+  <rect x="24" y="480" width="952" height="178" rx="12" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="40" y="504" font-size="13" font-weight="700" fill="#075985">PostgreSQL — data backbone (read / write by all 5 workflows)</text>
+
+  <rect x="44"  y="520" width="150" height="46" rx="8" fill="#ffffff" stroke="#0284c7"/>
+  <text x="119" y="548" text-anchor="middle" font-size="12" fill="#075985">users</text>
+  <rect x="210" y="520" width="176" height="46" rx="8" fill="#ffffff" stroke="#0284c7"/>
+  <text x="298" y="548" text-anchor="middle" font-size="12" fill="#075985">work_request</text>
+  <rect x="402" y="520" width="140" height="46" rx="8" fill="#ffffff" stroke="#0284c7"/>
+  <text x="472" y="548" text-anchor="middle" font-size="12" fill="#075985">promo_codes</text>
+  <rect x="558" y="520" width="150" height="46" rx="8" fill="#ffffff" stroke="#0284c7"/>
+  <text x="633" y="548" text-anchor="middle" font-size="12" fill="#075985">credit_events</text>
+  <rect x="724" y="520" width="170" height="46" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="809" y="542" text-anchor="middle" font-size="12" font-weight="600" fill="#b45309">prompt_library</text>
+  <text x="809" y="558" text-anchor="middle" font-size="9.5" fill="#b45309">prompts as data</text>
+
+  <text x="52" y="600" font-size="11.5" fill="#0369a1">● work_request status:  Created → Processing → Done / Error (retry)</text>
+  <text x="52" y="622" font-size="11.5" fill="#0369a1">● prompt_library:  versioned prompts, edited live (structure only — texts not published)</text>
+  <text x="52" y="644" font-size="11.5" fill="#0369a1">● artifacts stored as one JSON on the user row  (see README → next steps)</text>
+
+  <!-- Legend -->
+  <rect x="24" y="672" width="13" height="13" rx="2" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="43" y="683" font-size="11" fill="#334155">n8n workflow</text>
+  <rect x="150" y="672" width="13" height="13" rx="2" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="169" y="683" font-size="11" fill="#334155">LLM</text>
+  <rect x="230" y="672" width="13" height="13" rx="2" fill="#ccfbf1" stroke="#0d9488"/>
+  <text x="249" y="683" font-size="11" fill="#334155">Big Five test site</text>
+  <rect x="380" y="672" width="13" height="13" rx="2" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="399" y="683" font-size="11" fill="#334155">PostgreSQL</text>
+  <rect x="500" y="672" width="13" height="13" rx="2" fill="#faf5ff" stroke="#9333ea"/>
+  <text x="519" y="683" font-size="11" fill="#334155">people / Telegram / payments</text>
+</svg>

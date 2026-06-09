@@ -1,0 +1,1135 @@
+{
+    "name":  "BigFiveOracle_send_menu",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "workflowInputs":  {
+                                                                "values":  [
+                                                                               {
+                                                                                   "name":  "user_tg_id"
+                                                                               },
+                                                                               {
+                                                                                   "name":  "menu_type"
+                                                                               },
+                                                                               {
+                                                                                   "name":  "user_msg"
+                                                                               }
+                                                                           ]
+                                                            }
+                                     },
+                      "type":  "n8n-nodes-base.executeWorkflowTrigger",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       -176,
+                                       32
+                                   ],
+                      "id":  "da31ada0-a311-404c-b8b7-b64f3d33ec45",
+                      "name":  "When Executed by Another Workflow"
+                  },
+                  {
+                      "parameters":  {
+                                         "chatId":  "={{ $(\u0027When Executed by Another Workflow\u0027).item.json.user_tg_id }}",
+                                         "text":  "Привет! 👋 \nЯ — Оракул 🔮 .\nНа основе Ваших результатов Big Five я помогу Вам лучше понять себя.\n\n\nЯ могу помочь с:\n\n* Карьерой и работой 💼\n\n* Отношениями ❤️\n\n* Самопознанием, социальной жизнью и практикой 🧠\n\n* Ответить на вопрос, какой класс и подклассы из D\u0026D (Dungeons \u0026 Dragons) Вам ближе всего? 🎮\n\n* На каких исторических и поп-культурных персонажей Вы похожи? 👑🎭\n\n* Контентом, который Вам хорошо зайдёт 📚🎬\n\n* Идеальной душой для Вашего AI (Artificial Intelligence / искусственный интеллект)-ассистента 🤖\n\n* Сравнить совместимость с другим человеком 💞⚖️\n\n* Схлестнуться с другим человеком на виртуальной арене по его результату ⚔️🔥\n\n\nЧтобы начать, мне понадобится результат Вашего Big Five в формате PDF.\nПройдите тест по ссылке и пришлите мне ID результата (только сам ID без лишних приписок) или PDF с результатом.\nСсылка на тест: 🔗 https://bigfive-site.com/ru",
+                                         "additionalFields":  {
+                                                                  "appendAttribution":  false,
+                                                                  "parse_mode":  "HTML"
+                                                              }
+                                     },
+                      "type":  "n8n-nodes-base.telegram",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       880,
+                                       -288
+                                   ],
+                      "id":  "c810348e-ecae-4f7e-a6ae-db9554a7a68b",
+                      "name":  "Send Hello",
+                      "credentials":  {
+                                          "telegramApi":  {
+                                                              "id":  "",
+                                                              "name":  "Telegram account"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "chatId":  "={{ $(\u0027When Executed by Another Workflow\u0027).item.json.user_tg_id }}",
+                                         "text":  "=Ваш уникальный ID из этого бота:\n`{{$json.user_internal_id}}`\n\nВаш уникальный ID с результатами теста BigFive:\n`{{ $json.bigfive_result.meta.result_id }}`\n\nГлавное меню:",
+                                         "replyMarkup":  "inlineKeyboard",
+                                         "inlineKeyboard":  {
+                                                                "rows":  [
+                                                                             {
+                                                                                 "row":  {
+                                                                                             "buttons":  [
+                                                                                                             {
+                                                                                                                 "text":  "Профессии и стиль работы 💼",
+                                                                                                                 "additionalFields":  {
+                                                                                                                                          "callback_data":  "send/career_and_work_style"
+                                                                                                                                      }
+                                                                                                             }
+                                                                                                         ]
+                                                                                         }
+                                                                             },
+                                                                             {
+                                                                                 "row":  {
+                                                                                             "buttons":  [
+                                                                                                             {
+                                                                                                                 "text":  "Вы в отношениях ❤️",
+                                                                                                                 "additionalFields":  {
+                                                                                                                                          "callback_data":  "send/you_in_relationships"
+                                                                                                                                      }
+                                                                                                             }
+                                                                                                         ]
+                                                                                         }
+                                                                             },
+                                                                             {
+                                                                                 "row":  {
+                                                                                             "buttons":  [
+                                                                                                             {
+                                                                                                                 "text":  "Ваш класс и подклассы в D\u0026D 🎮",
+                                                                                                                 "additionalFields":  {
+                                                                                                                                          "callback_data":  "send/dnd_class_and_subclasses"
+                                                                                                                                      }
+                                                                                                             }
+                                                                                                         ]
+                                                                                         }
+                                                                             },
+                                                                             {
+                                                                                 "row":  {
+                                                                                             "buttons":  [
+                                                                                                             {
+                                                                                                                 "text":  "Самопознание 🧠",
+                                                                                                                 "additionalFields":  {
+                                                                                                                                          "callback_data":  "send/self_knowledge"
+                                                                                                                                      }
+                                                                                                             }
+                                                                                                         ]
+                                                                                         }
+                                                                             },
+                                                                             {
+                                                                                 "row":  {
+                                                                                             "buttons":  [
+                                                                                                             {
+                                                                                                                 "text":  "На кого Вы похожи?👑🎭",
+                                                                                                                 "additionalFields":  {
+                                                                                                                                          "callback_data":  "send/who_you_look_like"
+                                                                                                                                      }
+                                                                                                             }
+                                                                                                         ]
+                                                                                         }
+                                                                             },
+                                                                             {
+                                                                                 "row":  {
+                                                                                             "buttons":  [
+                                                                                                             {
+                                                                                                                 "text":  "Книги/фильмы/Игры для Вас 📚🎬",
+                                                                                                                 "additionalFields":  {
+                                                                                                                                          "callback_data":  "send/books_movies_games_for_you"
+                                                                                                                                      }
+                                                                                                             }
+                                                                                                         ]
+                                                                                         }
+                                                                             },
+                                                                             {
+                                                                                 "row":  {
+                                                                                             "buttons":  [
+                                                                                                             {
+                                                                                                                 "text":  "Душа для вашего ИИ-помощника 🤖",
+                                                                                                                 "additionalFields":  {
+                                                                                                                                          "callback_data":  "send/soul_for_your_ai_assistant"
+                                                                                                                                      }
+                                                                                                             }
+                                                                                                         ]
+                                                                                         }
+                                                                             },
+                                                                             {
+                                                                                 "row":  {
+                                                                                             "buttons":  [
+                                                                                                             {
+                                                                                                                 "text":  "Вы и другой человек - совместимость 💞⚖️",
+                                                                                                                 "additionalFields":  {
+                                                                                                                                          "callback_data":  "send/you_and_another_person_compatibility"
+                                                                                                                                      }
+                                                                                                             }
+                                                                                                         ]
+                                                                                         }
+                                                                             },
+                                                                             {
+                                                                                 "row":  {
+                                                                                             "buttons":  [
+                                                                                                             {
+                                                                                                                 "text":  "Битва на арене с другим человеком ⚔️🔥",
+                                                                                                                 "additionalFields":  {
+                                                                                                                                          "callback_data":  "send/arena_battle_with_another_person"
+                                                                                                                                      }
+                                                                                                             }
+                                                                                                         ]
+                                                                                         }
+                                                                             },
+                                                                             {
+                                                                                 "row":  {
+                                                                                             "buttons":  [
+                                                                                                             {
+                                                                                                                 "text":  "Доступ к PREMIUM🤴",
+                                                                                                                 "additionalFields":  {
+                                                                                                                                          "callback_data":  "menu/premium"
+                                                                                                                                      }
+                                                                                                             },
+                                                                                                             {
+                                                                                                                 "text":  "Поддержка 💁‍♂️",
+                                                                                                                 "additionalFields":  {
+                                                                                                                                          "callback_data":  "menu/support"
+                                                                                                                                      }
+                                                                                                             }
+                                                                                                         ]
+                                                                                         }
+                                                                             }
+                                                                         ]
+                                                            },
+                                         "additionalFields":  {
+                                                                  "appendAttribution":  false,
+                                                                  "parse_mode":  "MarkdownV2"
+                                                              }
+                                     },
+                      "type":  "n8n-nodes-base.telegram",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       880,
+                                       -128
+                                   ],
+                      "id":  "fc27abe5-4650-44d0-a317-deb0b7567e62",
+                      "name":  "MainMenu",
+                      "credentials":  {
+                                          "telegramApi":  {
+                                                              "id":  "",
+                                                              "name":  "Telegram account"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "chatId":  "={{ $(\u0027When Executed by Another Workflow\u0027).item.json.user_tg_id }}",
+                                         "text":  "📊 Прежде чем я смогу Вам помочь, мне нужен результат вашего Big Five (Большая пятёрка) с ресурса 🌐 (https://bigfive-site.com/ru).\n\n📄 Это может быть PDF-файл результата, либо 🆔 ID. Пожалуйста, пришлите мне соответствующие данные, чтобы мы могли перейти дальше ➡️",
+                                         "additionalFields":  {
+                                                                  "appendAttribution":  false
+                                                              }
+                                     },
+                      "type":  "n8n-nodes-base.telegram",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       880,
+                                       32
+                                   ],
+                      "id":  "cc8583c0-acbc-4de4-8043-62d9c9e12559",
+                      "name":  "BigFiveResultNeeded",
+                      "credentials":  {
+                                          "telegramApi":  {
+                                                              "id":  "",
+                                                              "name":  "Telegram account"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "chatId":  "={{ $(\u0027When Executed by Another Workflow\u0027).item.json.user_tg_id }}",
+                                         "text":  "Перейти на PREMIUM и получить доступ к остальным функциям:",
+                                         "replyMarkup":  "inlineKeyboard",
+                                         "inlineKeyboard":  {
+                                                                "rows":  [
+                                                                             {
+                                                                                 "row":  {
+                                                                                             "buttons":  [
+                                                                                                             {
+                                                                                                                 "text":  "💎 Стать PREMIUM",
+                                                                                                                 "additionalFields":  {
+                                                                                                                                          "callback_data":  "request/pay",
+                                                                                                                                          "pay":  true
+                                                                                                                                      }
+                                                                                                             },
+                                                                                                             {
+                                                                                                                 "text":  "🎟️ Ввести промокод",
+                                                                                                                 "additionalFields":  {
+                                                                                                                                          "callback_data":  "request/promo"
+                                                                                                                                      }
+                                                                                                             }
+                                                                                                         ]
+                                                                                         }
+                                                                             },
+                                                                             {
+                                                                                 "row":  {
+                                                                                             "buttons":  [
+                                                                                                             {
+                                                                                                                 "text":  "⬅️ Назад в главное меню",
+                                                                                                                 "additionalFields":  {
+                                                                                                                                          "callback_data":  "menu/main"
+                                                                                                                                      }
+                                                                                                             }
+                                                                                                         ]
+                                                                                         }
+                                                                             }
+                                                                         ]
+                                                            },
+                                         "additionalFields":  {
+                                                                  "appendAttribution":  false
+                                                              }
+                                     },
+                      "type":  "n8n-nodes-base.telegram",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       896,
+                                       192
+                                   ],
+                      "id":  "584711d3-0795-4d44-840c-0b5e5bbacc6e",
+                      "name":  "Premium menu",
+                      "credentials":  {
+                                          "telegramApi":  {
+                                                              "id":  "",
+                                                              "name":  "Telegram account"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "schema":  {
+                                                        "__rl":  true,
+                                                        "value":  "bigfiveoracle",
+                                                        "mode":  "list",
+                                                        "cachedResultName":  "bigfiveoracle"
+                                                    },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "bigfiveoracle_users",
+                                                       "mode":  "list",
+                                                       "cachedResultName":  "bigfiveoracle_users"
+                                                   },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "telegram_id":  "={{ $(\u0027TakeData\u0027).item.json.telegram_id }}",
+                                                                       "LastMenuID":  "={{ $(\u0027TakeData\u0027).item.json.LastMenuID }}"
+                                                                   },
+                                                         "matchingColumns":  [
+                                                                                 "telegram_id"
+                                                                             ],
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "id",
+                                                                            "displayName":  "id",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  true,
+                                                                            "display":  true,
+                                                                            "type":  "number",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "telegram_id",
+                                                                            "displayName":  "telegram_id",
+                                                                            "required":  true,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "number",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "telegram_username",
+                                                                            "displayName":  "telegram_username",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "user_internal_id",
+                                                                            "displayName":  "user_internal_id",
+                                                                            "required":  true,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "is_tg_premium",
+                                                                            "displayName":  "is_tg_premium",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "boolean",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "menu_state",
+                                                                            "displayName":  "menu_state",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "bigfive_result",
+                                                                            "displayName":  "bigfive_result",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "object",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "oracle_artifacts",
+                                                                            "displayName":  "oracle_artifacts",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "object",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "credits",
+                                                                            "displayName":  "credits",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "number",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "language",
+                                                                            "displayName":  "language",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "created_at",
+                                                                            "displayName":  "created_at",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "dateTime",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "updated_at",
+                                                                            "displayName":  "updated_at",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "dateTime",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "last_processed_at",
+                                                                            "displayName":  "last_processed_at",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "dateTime",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "LastMenuID",
+                                                                            "displayName":  "LastMenuID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "number",
+                                                                            "canBeUsedToMatch":  true
+                                                                        }
+                                                                    ],
+                                                         "attemptToConvertTypes":  false,
+                                                         "convertFieldsToString":  false
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.postgres",
+                      "typeVersion":  2.6,
+                      "position":  [
+                                       1776,
+                                       -48
+                                   ],
+                      "id":  "46cadf66-3cff-45f7-8312-8fd7e7354194",
+                      "name":  "Update rows in a table",
+                      "credentials":  {
+                                          "postgres":  {
+                                                           "id":  "",
+                                                           "name":  "Postgres account"
+                                                       }
+                                      },
+                      "onError":  "continueRegularOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "39126178-126b-4ba3-8ac5-4794f925c93c",
+                                                                                     "name":  "telegram_id",
+                                                                                     "value":  "={{ $json.result.chat.id }}",
+                                                                                     "type":  "number"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "aad1308f-4a08-47ec-9cd3-a1335c6e91c3",
+                                                                                     "name":  "LastMenuID",
+                                                                                     "value":  "={{ $json.result.message_id }}",
+                                                                                     "type":  "number"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       1232,
+                                       -48
+                                   ],
+                      "id":  "765506f9-191b-4e34-b46b-2574c3fe7160",
+                      "name":  "TakeData"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "deleteMessage",
+                                         "chatId":  "={{$json.telegram_id}}",
+                                         "messageId":  "={{$json.LastMenuID}}"
+                                     },
+                      "type":  "n8n-nodes-base.telegram",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       1584,
+                                       -48
+                                   ],
+                      "id":  "02e03b98-999f-437a-80a0-48c14382b5e6",
+                      "name":  "Delete a chat message",
+                      "credentials":  {
+                                          "telegramApi":  {
+                                                              "id":  "",
+                                                              "name":  "Telegram account"
+                                                          }
+                                      },
+                      "onError":  "continueRegularOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "select",
+                                         "schema":  {
+                                                        "__rl":  true,
+                                                        "value":  "bigfiveoracle",
+                                                        "mode":  "list",
+                                                        "cachedResultName":  "bigfiveoracle"
+                                                    },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "bigfiveoracle_users",
+                                                       "mode":  "list",
+                                                       "cachedResultName":  "bigfiveoracle_users"
+                                                   },
+                                         "where":  {
+                                                       "values":  [
+                                                                      {
+                                                                          "column":  "telegram_id",
+                                                                          "value":  "={{ $json.telegram_id }}"
+                                                                      }
+                                                                  ]
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.postgres",
+                      "typeVersion":  2.6,
+                      "position":  [
+                                       1408,
+                                       -48
+                                   ],
+                      "id":  "c96c9f39-c3b6-4105-8d8c-d6135bdf19ca",
+                      "name":  "Get last menu number",
+                      "credentials":  {
+                                          "postgres":  {
+                                                           "id":  "",
+                                                           "name":  "Postgres account"
+                                                       }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "select",
+                                         "schema":  {
+                                                        "__rl":  true,
+                                                        "value":  "bigfiveoracle",
+                                                        "mode":  "list",
+                                                        "cachedResultName":  "bigfiveoracle"
+                                                    },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "bigfiveoracle_users",
+                                                       "mode":  "list",
+                                                       "cachedResultName":  "bigfiveoracle_users"
+                                                   },
+                                         "where":  {
+                                                       "values":  [
+                                                                      {
+                                                                          "column":  "telegram_id",
+                                                                          "value":  "={{ $json.user_tg_id }}"
+                                                                      }
+                                                                  ]
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.postgres",
+                      "typeVersion":  2.6,
+                      "position":  [
+                                       592,
+                                       -64
+                                   ],
+                      "id":  "ee1ccab4-8818-4bac-9215-f73313685fbf",
+                      "name":  "Select rows from a table",
+                      "credentials":  {
+                                          "postgres":  {
+                                                           "id":  "",
+                                                           "name":  "Postgres account"
+                                                       }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "chatId":  "={{ $(\u0027When Executed by Another Workflow\u0027).item.json.user_tg_id }}",
+                                         "text":  "Пришлите мне один из вариантов:\n1) ID результата другого человека с сайта https://bigfive-site.com/ru\n2) Внутренний ID другого человека, из этого бота.\nОба ID отображаются в главном меню пользователя, доступного через /start после получения первых результатов.",
+                                         "replyMarkup":  "inlineKeyboard",
+                                         "additionalFields":  {
+                                                                  "appendAttribution":  false
+                                                              }
+                                     },
+                      "type":  "n8n-nodes-base.telegram",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       1152,
+                                       640
+                                   ],
+                      "id":  "547b1ead-ba01-4f1a-ba3a-c3fc691b0acc",
+                      "name":  "Send me ID",
+                      "credentials":  {
+                                          "telegramApi":  {
+                                                              "id":  "",
+                                                              "name":  "Telegram account"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "chatId":  "={{ $(\u0027When Executed by Another Workflow\u0027).item.json.user_tg_id }}",
+                                         "text":  "Пришлите мне внутренний ID другого человека, из этого бота.\nВнутренний ID отображается в главном меню этого бота, доступного через /start",
+                                         "replyMarkup":  "inlineKeyboard",
+                                         "additionalFields":  {
+                                                                  "appendAttribution":  false
+                                                              }
+                                     },
+                      "type":  "n8n-nodes-base.telegram",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       1152,
+                                       816
+                                   ],
+                      "id":  "c46ffee4-08eb-4f7f-bf27-45a2636932ce",
+                      "name":  "Send me ID1",
+                      "credentials":  {
+                                          "telegramApi":  {
+                                                              "id":  "",
+                                                              "name":  "Telegram account"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "rules":  {
+                                                       "values":  [
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  3
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "leftValue":  "={{ $json.menu_type.split(\u0027/\u0027)[2] }}",
+                                                                                                                    "rightValue":  "you_and_another_person_compatibility",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals"
+                                                                                                                                 },
+                                                                                                                    "id":  "ed8abc3e-0bf5-448d-b0a2-6f9d75bd5aaa"
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         },
+                                                                          "renameOutput":  true,
+                                                                          "outputKey":  "you_and_another_person_compatibility"
+                                                                      },
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  3
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "94631b16-e725-4a06-9db9-211d798226b7",
+                                                                                                                    "leftValue":  "={{ $json.menu_type.split(\u0027/\u0027)[2] }}",
+                                                                                                                    "rightValue":  "arena_battle_with_another_person",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals",
+                                                                                                                                     "name":  "filter.operator.equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         },
+                                                                          "renameOutput":  true,
+                                                                          "outputKey":  "arena_battle_with_another_person"
+                                                                      }
+                                                                  ]
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.switch",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       720,
+                                       704
+                                   ],
+                      "id":  "743804bd-837d-4e82-a583-b9a5b622cb9c",
+                      "name":  "request"
+                  },
+                  {
+                      "parameters":  {
+                                         "rules":  {
+                                                       "values":  [
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  3
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "7a79d744-4ce1-43b0-9e4c-2e322489db76",
+                                                                                                                    "leftValue":  "={{ $json.menu_type.split(\u0027/\u0027)[1] }}",
+                                                                                                                    "rightValue":  "greetings",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals",
+                                                                                                                                     "name":  "filter.operator.equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         },
+                                                                          "renameOutput":  true,
+                                                                          "outputKey":  "greetings"
+                                                                      },
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  3
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "7f1493db-2696-4666-a7c3-fc9ba9a9f9dd",
+                                                                                                                    "leftValue":  "={{ $json.menu_type.split(\u0027/\u0027)[1] }}",
+                                                                                                                    "rightValue":  "main",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals",
+                                                                                                                                     "name":  "filter.operator.equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         },
+                                                                          "renameOutput":  true,
+                                                                          "outputKey":  "main"
+                                                                      },
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  3
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "a2754b81-3a09-4a8b-bebd-51d7c89fd332",
+                                                                                                                    "leftValue":  "={{ $json.menu_type.split(\u0027/\u0027)[1] }}",
+                                                                                                                    "rightValue":  "test_result_wait",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals",
+                                                                                                                                     "name":  "filter.operator.equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         },
+                                                                          "renameOutput":  true,
+                                                                          "outputKey":  "test_result_wait"
+                                                                      },
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  3
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "9e99492d-9390-4ce3-9b3e-6cfaded71323",
+                                                                                                                    "leftValue":  "={{ $json.menu_type.split(\u0027/\u0027)[1] }}",
+                                                                                                                    "rightValue":  "premium",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals",
+                                                                                                                                     "name":  "filter.operator.equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         },
+                                                                          "renameOutput":  true,
+                                                                          "outputKey":  "premium"
+                                                                      },
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  3
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "ecc0b89a-980e-468b-a5d4-76dac4730efe",
+                                                                                                                    "leftValue":  "={{ $json.menu_type.split(\u0027/\u0027)[1] }}",
+                                                                                                                    "rightValue":  "support",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals",
+                                                                                                                                     "name":  "filter.operator.equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         },
+                                                                          "renameOutput":  true,
+                                                                          "outputKey":  "support"
+                                                                      },
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  3
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "6e100fd6-0b28-498c-8142-7eac8c25df6f",
+                                                                                                                    "leftValue":  "={{ $json.menu_type.split(\u0027/\u0027)[1] }}",
+                                                                                                                    "rightValue":  "request",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals",
+                                                                                                                                     "name":  "filter.operator.equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         },
+                                                                          "renameOutput":  true,
+                                                                          "outputKey":  "request"
+                                                                      }
+                                                                  ]
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.switch",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       208,
+                                       0
+                                   ],
+                      "id":  "eebd88fe-0fe2-4e24-8ee7-99da7d6f613e",
+                      "name":  "menu type"
+                  },
+                  {
+                      "parameters":  {
+                                         "chatId":  "={{ $(\u0027When Executed by Another Workflow\u0027).item.json.user_tg_id }}",
+                                         "text":  "💬 Напишите нам, если столкнулись с проблемой ⚠️ или хотите оставить отзыв ⭐!",
+                                         "replyMarkup":  "inlineKeyboard",
+                                         "inlineKeyboard":  {
+                                                                "rows":  [
+                                                                             {
+                                                                                 "row":  {
+                                                                                             "buttons":  [
+                                                                                                             {
+                                                                                                                 "text":  "⭐ Оставить отзыв",
+                                                                                                                 "additionalFields":  {
+                                                                                                                                          "callback_data":  "request/review"
+                                                                                                                                      }
+                                                                                                             },
+                                                                                                             {
+                                                                                                                 "text":  "🐞 Сообщить об ошибке",
+                                                                                                                 "additionalFields":  {
+                                                                                                                                          "callback_data":  "request/bug"
+                                                                                                                                      }
+                                                                                                             }
+                                                                                                         ]
+                                                                                         }
+                                                                             },
+                                                                             {
+                                                                                 "row":  {
+                                                                                             "buttons":  [
+                                                                                                             {
+                                                                                                                 "text":  "⬅️ Назад в главное меню",
+                                                                                                                 "additionalFields":  {
+                                                                                                                                          "callback_data":  "menu/main"
+                                                                                                                                      }
+                                                                                                             }
+                                                                                                         ]
+                                                                                         }
+                                                                             }
+                                                                         ]
+                                                            },
+                                         "additionalFields":  {
+                                                                  "appendAttribution":  false
+                                                              }
+                                     },
+                      "type":  "n8n-nodes-base.telegram",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       864,
+                                       432
+                                   ],
+                      "id":  "9cb8a685-db92-4cbf-815e-cae14bc98dc4",
+                      "name":  "support_menu",
+                      "credentials":  {
+                                          "telegramApi":  {
+                                                              "id":  "",
+                                                              "name":  "Telegram account"
+                                                          }
+                                      }
+                  }
+              ],
+    "connections":  {
+                        "When Executed by Another Workflow":  {
+                                                                  "main":  [
+                                                                               [
+                                                                                   {
+                                                                                       "node":  "menu type",
+                                                                                       "type":  "main",
+                                                                                       "index":  0
+                                                                                   }
+                                                                               ]
+                                                                           ]
+                                                              },
+                        "Send Hello":  {
+                                           "main":  [
+                                                        [
+
+                                                        ]
+                                                    ]
+                                       },
+                        "MainMenu":  {
+                                         "main":  [
+                                                      [
+                                                          {
+                                                              "node":  "TakeData",
+                                                              "type":  "main",
+                                                              "index":  0
+                                                          }
+                                                      ]
+                                                  ]
+                                     },
+                        "BigFiveResultNeeded":  {
+                                                    "main":  [
+                                                                 [
+
+                                                                 ]
+                                                             ]
+                                                },
+                        "Premium menu":  {
+                                             "main":  [
+                                                          [
+                                                              {
+                                                                  "node":  "TakeData",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                         },
+                        "TakeData":  {
+                                         "main":  [
+                                                      [
+                                                          {
+                                                              "node":  "Get last menu number",
+                                                              "type":  "main",
+                                                              "index":  0
+                                                          }
+                                                      ]
+                                                  ]
+                                     },
+                        "Get last menu number":  {
+                                                     "main":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "Delete a chat message",
+                                                                          "type":  "main",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                                 },
+                        "Delete a chat message":  {
+                                                      "main":  [
+                                                                   [
+                                                                       {
+                                                                           "node":  "Update rows in a table",
+                                                                           "type":  "main",
+                                                                           "index":  0
+                                                                       }
+                                                                   ]
+                                                               ]
+                                                  },
+                        "Select rows from a table":  {
+                                                         "main":  [
+                                                                      [
+                                                                          {
+                                                                              "node":  "MainMenu",
+                                                                              "type":  "main",
+                                                                              "index":  0
+                                                                          }
+                                                                      ]
+                                                                  ]
+                                                     },
+                        "request":  {
+                                        "main":  [
+                                                     [
+                                                         {
+                                                             "node":  "Send me ID",
+                                                             "type":  "main",
+                                                             "index":  0
+                                                         }
+                                                     ],
+                                                     [
+                                                         {
+                                                             "node":  "Send me ID1",
+                                                             "type":  "main",
+                                                             "index":  0
+                                                         }
+                                                     ]
+                                                 ]
+                                    },
+                        "menu type":  {
+                                          "main":  [
+                                                       [
+                                                           {
+                                                               "node":  "Send Hello",
+                                                               "type":  "main",
+                                                               "index":  0
+                                                           }
+                                                       ],
+                                                       [
+                                                           {
+                                                               "node":  "Select rows from a table",
+                                                               "type":  "main",
+                                                               "index":  0
+                                                           }
+                                                       ],
+                                                       [
+                                                           {
+                                                               "node":  "BigFiveResultNeeded",
+                                                               "type":  "main",
+                                                               "index":  0
+                                                           }
+                                                       ],
+                                                       [
+                                                           {
+                                                               "node":  "Premium menu",
+                                                               "type":  "main",
+                                                               "index":  0
+                                                           }
+                                                       ],
+                                                       [
+                                                           {
+                                                               "node":  "support_menu",
+                                                               "type":  "main",
+                                                               "index":  0
+                                                           }
+                                                       ],
+                                                       [
+                                                           {
+                                                               "node":  "request",
+                                                               "type":  "main",
+                                                               "index":  0
+                                                           }
+                                                       ]
+                                                   ]
+                                      },
+                        "support_menu":  {
+                                             "main":  [
+                                                          [
+                                                              {
+                                                                  "node":  "TakeData",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                         }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate",
+                     "availableInMCP":  false
+                 },
+    "meta":  {
+                 "templateCredsSetupCompleted":  true
+             }
+}

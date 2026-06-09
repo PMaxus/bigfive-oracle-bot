@@ -1,0 +1,371 @@
+{
+    "name":  "BigFiveOracle_getIDresult_for_pair_work",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "operation":  "extractHtmlContent",
+                                         "extractionValues":  {
+                                                                  "values":  [
+                                                                                 {
+                                                                                     "key":  "domain_titles",
+                                                                                     "cssSelector":  "main \u003e div.mt-5 \u003e a \u003e h2",
+                                                                                     "returnArray":  true
+                                                                                 },
+                                                                                 {
+                                                                                     "key":  "domain_result_texts",
+                                                                                     "cssSelector":  "main \u003e div.mt-5 \u003e p:nth-of-type(2)",
+                                                                                     "returnArray":  true
+                                                                                 },
+                                                                                 {
+                                                                                     "key":  "facet_titles",
+                                                                                     "cssSelector":  "main \u003e div.mt-5 \u003e div.mt-4 \u003e div.mt-5 \u003e a \u003e h3",
+                                                                                     "returnArray":  true
+                                                                                 },
+                                                                                 {
+                                                                                     "key":  "facet_scores",
+                                                                                     "cssSelector":  "main \u003e div.mt-5 \u003e div.mt-4 \u003e div.mt-5 \u003e div.font-semibold.text-gray-500",
+                                                                                     "returnArray":  true
+                                                                                 },
+                                                                                 {
+                                                                                     "key":  "result_url",
+                                                                                     "cssSelector":  "link[rel=\"canonical\"]",
+                                                                                     "returnValue":  "attribute",
+                                                                                     "attribute":  "href"
+                                                                                 }
+                                                                             ]
+                                                              },
+                                         "options":  {
+                                                         "trimValues":  true
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.html",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       912,
+                                       -208
+                                   ],
+                      "id":  "22839416-162d-47cd-a71c-7aefacffe685",
+                      "name":  "HTML",
+                      "onError":  "continueErrorOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "url":  "={{ \u0027https://bigfive-site.com/ru/result/\u0027 + $json.ID_for_compare.trim()}}",
+                                         "options":  {
+                                                         "response":  {
+                                                                          "response":  {
+                                                                                           "responseFormat":  "text"
+                                                                                       }
+                                                                      }
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.4,
+                      "position":  [
+                                       608,
+                                       -192
+                                   ],
+                      "id":  "3b1bfcd2-ce60-487b-ba3f-0174dba3abda",
+                      "name":  "HTTP Request",
+                      "retryOnFail":  true,
+                      "onError":  "continueErrorOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "const inputItem = $input.first();\n\nif (!inputItem) {\n  throw new Error(\u0027На вход Code node ничего не пришло.\u0027);\n}\n\nconst {\n  domain_titles,\n  domain_result_texts,\n  facet_titles,\n  facet_scores,\n  result_url,\n  result_id,\n} = inputItem.json;\n\nconst DOMAINS_EXPECTED = 5;\nconst FACETS_PER_DOMAIN = 6;\n\nfunction ensureArray(value, fieldName) {\n  if (!Array.isArray(value)) {\n    throw new Error(`Поле \"${fieldName}\" должно быть массивом.`);\n  }\n  return value;\n}\n\nfunction cleanText(value) {\n  return String(value ?? \u0027\u0027)\n    .replace(/\\s+/g, \u0027 \u0027)\n    .trim();\n}\n\nfunction extractResultMeta(rawUrl, rawId) {\n  const url = cleanText(rawUrl || \u0027\u0027);\n  const idFromField = cleanText(rawId || \u0027\u0027);\n\n  const idFromUrlMatch = url.match(/\\/result\\/([a-f0-9]{24})\\/?$/i);\n  const idFromUrl = idFromUrlMatch ? idFromUrlMatch[1] : \u0027\u0027;\n\n  const finalId = idFromField || idFromUrl || null;\n  const finalUrl = url || (finalId ? `https://bigfive-site.com/ru/result/${finalId}` : null);\n\n  return {\n    result_id: finalId,\n    result_url: finalUrl,\n  };\n}\n\nfunction parseFacetScore(rawValue) {\n  const raw = cleanText(rawValue);\n\n  // Примеры:\n  // \"Баллы: 17 (high)\"\n  // \"17 (high)\"\n  // \"17\"\n  const match =\n    raw.match(/(\\d+)\\s*\\(\\s*([^)]+)\\s*\\)/) ||\n    raw.match(/(\\d+)/);\n\n  if (!match) {\n    throw new Error(`Не удалось извлечь балл из строки: \"${raw}\"`);\n  }\n\n  return {\n    score: Number(match[1]),\n    level: match[2] ? cleanText(match[2]).toLowerCase() : null,\n    raw,\n  };\n}\n\nconst domains = ensureArray(domain_titles, \u0027domain_titles\u0027).map(cleanText);\nconst domainTexts = ensureArray(domain_result_texts, \u0027domain_result_texts\u0027).map(cleanText);\nconst facets = ensureArray(facet_titles, \u0027facet_titles\u0027).map(cleanText);\nconst facetScoreRows = ensureArray(facet_scores, \u0027facet_scores\u0027);\n\nif (domains.length !== domainTexts.length) {\n  throw new Error(\n    `Количество domain_titles (${domains.length}) не совпадает с количеством domain_result_texts (${domainTexts.length}).`\n  );\n}\n\nif (domains.length !== DOMAINS_EXPECTED) {\n  throw new Error(\n    `Ожидалось ${DOMAINS_EXPECTED} доменов, но получено ${domains.length}.`\n  );\n}\n\nif (facets.length !== facetScoreRows.length) {\n  throw new Error(\n    `Количество facet_titles (${facets.length}) не совпадает с количеством facet_scores (${facetScoreRows.length}).`\n  );\n}\n\nif (facets.length !== domains.length * FACETS_PER_DOMAIN) {\n  throw new Error(\n    `Ожидалось ${domains.length * FACETS_PER_DOMAIN} поддоменов, но получено ${facets.length}.`\n  );\n}\n\nconst metaResult = extractResultMeta(result_url, result_id);\n\nconst result = domains.map((domainTitle, domainIndex) =\u003e {\n  const start = domainIndex * FACETS_PER_DOMAIN;\n  const end = start + FACETS_PER_DOMAIN;\n\n  const domainFacets = facets.slice(start, end).map((facetTitle, facetIndex) =\u003e {\n    const parsed = parseFacetScore(facetScoreRows[start + facetIndex]);\n\n    return {\n      index: facetIndex + 1,\n      title: facetTitle,\n      score: parsed.score,\n      level: parsed.level,\n      raw_score_text: parsed.raw,\n    };\n  });\n\n  const domainScore = domainFacets.reduce((sum, facet) =\u003e sum + facet.score, 0);\n\n  return {\n    index: domainIndex + 1,\n    title: domainTitle,\n    score: domainScore,\n    result_text: domainTexts[domainIndex],\n    facets: domainFacets,\n  };\n});\n\nreturn [\n  {\n    json: {\n      domains: result,\n      meta: {\n        result_id: metaResult.result_id,\n        result_url: metaResult.result_url,\n        domain_count: result.length,\n        facets_per_domain: FACETS_PER_DOMAIN,\n        total_facet_count: facets.length,\n      },\n    },\n  },\n];"
+                                     },
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       1264,
+                                       -240
+                                   ],
+                      "id":  "27d706dd-1a80-40ca-ad0a-86d3cf5df41d",
+                      "name":  "HTML normalizer"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "522aa940-55b8-4ec9-8a31-18d8714232b4",
+                                                                                     "name":  "bigfive_result",
+                                                                                     "value":  "={{ \n{\n  domains: $json.domains,\n  meta: $json.meta\n}\n}}",
+                                                                                     "type":  "object"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+                                                         "ignoreConversionErrors":  false
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       1488,
+                                       -144
+                                   ],
+                      "id":  "75fa79dc-50f7-46a5-8393-82651f1a68ec",
+                      "name":  "set obj"
+                  },
+                  {
+                      "parameters":  {
+                                         "rules":  {
+                                                       "values":  [
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  3
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "leftValue":  "={{$json.ID_for_compare.trim()}}",
+                                                                                                                    "rightValue":  "^[a-f0-9]{24}$",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "regex"
+                                                                                                                                 },
+                                                                                                                    "id":  "b96b0c43-f7bf-4cee-a2c2-6d8d82f21e88"
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         },
+                                                                          "renameOutput":  true,
+                                                                          "outputKey":  "html_id"
+                                                                      },
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  3
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "e1958f80-7d0d-40d8-b8b0-0785afa1bff0",
+                                                                                                                    "leftValue":  "={{$json.ID_for_compare.trim()}}",
+                                                                                                                    "rightValue":  "^[A-Za-z0-9+/]{8}$",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "regex"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         },
+                                                                          "renameOutput":  true,
+                                                                          "outputKey":  "internal_id"
+                                                                      }
+                                                                  ]
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.switch",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       208,
+                                       0
+                                   ],
+                      "id":  "a527f15d-d51d-4705-8ebb-cd6641da7e8d",
+                      "name":  "Switch"
+                  },
+                  {
+                      "parameters":  {
+                                         "workflowInputs":  {
+                                                                "values":  [
+                                                                               {
+                                                                                   "name":  "ID_for_compare"
+                                                                               }
+                                                                           ]
+                                                            }
+                                     },
+                      "type":  "n8n-nodes-base.executeWorkflowTrigger",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       0,
+                                       0
+                                   ],
+                      "id":  "d44d1949-a2ca-494e-bdaa-9f4e17132f28",
+                      "name":  "start"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "select",
+                                         "schema":  {
+                                                        "__rl":  true,
+                                                        "value":  "bigfiveoracle",
+                                                        "mode":  "list",
+                                                        "cachedResultName":  "bigfiveoracle"
+                                                    },
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "bigfiveoracle_users",
+                                                       "mode":  "list",
+                                                       "cachedResultName":  "bigfiveoracle_users"
+                                                   },
+                                         "where":  {
+                                                       "values":  [
+                                                                      {
+                                                                          "column":  "user_internal_id",
+                                                                          "value":  "={{ $json.ID_for_compare }}"
+                                                                      }
+                                                                  ]
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.postgres",
+                      "typeVersion":  2.6,
+                      "position":  [
+                                       640,
+                                       48
+                                   ],
+                      "id":  "9804aaf9-0955-4d9b-92b9-00af9b99e9e3",
+                      "name":  "Select rows from a table",
+                      "credentials":  {
+                                          "postgres":  {
+                                                           "id":  "",
+                                                           "name":  "Postgres account"
+                                                       }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "6b6aa3cf-2648-41ef-abc2-4b0a88919eea",
+                                                                                     "name":  "domains",
+                                                                                     "value":  "={{ $json.bigfive_result.domains }}",
+                                                                                     "type":  "array"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "4bc3a9c3-34a7-48f2-8045-f140afcfceb7",
+                                                                                     "name":  "meta",
+                                                                                     "value":  "={{ $json.bigfive_result.meta }}",
+                                                                                     "type":  "object"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       1088,
+                                       -16
+                                   ],
+                      "id":  "4c3e9ff0-9d96-45f9-b472-20159e34d926",
+                      "name":  "Edit Fields"
+                  }
+              ],
+    "connections":  {
+                        "HTML":  {
+                                     "main":  [
+                                                  [
+                                                      {
+                                                          "node":  "HTML normalizer",
+                                                          "type":  "main",
+                                                          "index":  0
+                                                      }
+                                                  ],
+                                                  [
+
+                                                  ]
+                                              ]
+                                 },
+                        "HTTP Request":  {
+                                             "main":  [
+                                                          [
+                                                              {
+                                                                  "node":  "HTML",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ],
+                                                          [
+
+                                                          ]
+                                                      ]
+                                         },
+                        "HTML normalizer":  {
+                                                "main":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "set obj",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                            },
+                        "start":  {
+                                      "main":  [
+                                                   [
+                                                       {
+                                                           "node":  "Switch",
+                                                           "type":  "main",
+                                                           "index":  0
+                                                       }
+                                                   ]
+                                               ]
+                                  },
+                        "Switch":  {
+                                       "main":  [
+                                                    [
+                                                        {
+                                                            "node":  "HTTP Request",
+                                                            "type":  "main",
+                                                            "index":  0
+                                                        }
+                                                    ],
+                                                    [
+                                                        {
+                                                            "node":  "Select rows from a table",
+                                                            "type":  "main",
+                                                            "index":  0
+                                                        }
+                                                    ]
+                                                ]
+                                   },
+                        "Select rows from a table":  {
+                                                         "main":  [
+                                                                      [
+                                                                          {
+                                                                              "node":  "Edit Fields",
+                                                                              "type":  "main",
+                                                                              "index":  0
+                                                                          }
+                                                                      ]
+                                                                  ]
+                                                     },
+                        "Edit Fields":  {
+                                            "main":  [
+                                                         [
+                                                             {
+                                                                 "node":  "set obj",
+                                                                 "type":  "main",
+                                                                 "index":  0
+                                                             }
+                                                         ]
+                                                     ]
+                                        }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate",
+                     "availableInMCP":  false
+                 },
+    "meta":  {
+                 "templateCredsSetupCompleted":  true
+             }
+}
